@@ -120,3 +120,22 @@ def summ_of_elements(array):
             column[index].append(array[line][index])
     for index in range(len(column)):
         print(f'Сумма {index + 1} столбца: {sum(column[index])}')
+
+array = [
+    [1, 1, 1, 1, 1, 1],
+    [-1, 3, 4, 5, 6, 7],
+    [-1, -1, -1, -1, -1, -1],
+    [-2, -2, 2, 2, 2, 2]
+]
+def elements_below_diagonal(array):
+    """Функция по подсчету отрицательных
+    элементов ниже главное диагонали"""
+    height_array = len(array)
+    width_array = len(array[0])
+    count = 0
+    for line in range(height_array):
+        for index in range(width_array):
+            if line > index and array[line][index] < 0:
+                count += 1
+    print(count)
+elements_below_diagonal(array)
