@@ -82,7 +82,8 @@ def main():
                       '2. Посчитать сумму каждой строки и столбца'
                       '3. Посчитать кол-во отрицательных элементов'
                       'ниже главной диагонали'
-                      '4. Подсчет максимальной суммы столбца')
+                      '4. Подсчет максимальной суммы столбца'
+                      '5. Удаление столбца с максимальной элементом')
             elif choice == 5:
                 print('До-свидания!')
                 flag = False
@@ -158,21 +159,22 @@ def msx_sum_column(array):
 
 
 def delete_column_with_max(array):
-    """Функция удаления столбца с максимальной
-    суммой"""
+    """Функция удаления столбца,
+     в котором находится максимальный элемент"""
 
     height_array = len(array)
     width_array = len(array[0])
-    column = []
-    for index in range(width_array):
-        column.append([])
+
+    max_val = array[0][0]
+    index_max = 0
+
     for line in range(height_array):
         for index in range(width_array):
-            column[index].append(array[line][index])
-    list_of_sum = []
-    for index, summ in enumerate(column):
-        list_of_sum.append([sum(summ),index])
-    max_sum, index_max = max(list_of_sum)
+            if array[line][index] > max_val:
+                max_val = array[line][index]
+                index_max = index
+
     for line in range(height_array):
-            array[line] = array[line][0:index_max] + array[line][index_max + 1:]
-    return (max_sum, array)
+        array[line] = array[line][0:index_max] + array[line][index_max + 1:]
+
+    return max_val, array
