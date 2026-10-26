@@ -77,13 +77,38 @@ def main():
                 else:
                     print('Вы еще не создали массив!')
             elif choice == 4:
-                print('На выбор есть следующие функции:'
-                      '1. Изменить все элементы массива на их квадраты'
-                      '2. Посчитать сумму каждой строки и столбца'
-                      '3. Посчитать кол-во отрицательных элементов'
-                      'ниже главной диагонали'
-                      '4. Подсчет максимальной суммы столбца'
-                      '5. Удаление столбца с максимальной элементом')
+                if len(array) > 0:
+                    flag = True
+                    while flag:
+                    print('На выбор есть следующие функции:')
+                    print('1. Изменить все элементы массива на их квадраты')
+                    print('2. Посчитать сумму каждой строки и столбца')
+                    print('3. Посчитать кол-во отрицательных элементов'
+                          'ниже главной диагонали')
+                    print('4. Подсчет максимальной суммы столбца')
+                    print('5. Удаление столбца с максимальной элементом')
+                    try:
+
+                            choice = int(input('Введите число от 1 до 5:'))
+                            if choice == 1:
+                                print_array(replace_square(array))
+                            elif choice == 2:
+                                summ_of_elements(array)
+                            elif choice == 3:
+                                print(f'Кол-во элементов: {elements_below_diagonal(array)}')
+                            elif choice == 4:
+                                print(msx_sum_column(array))
+                            elif choice == 5:
+                                delete_column_with_max(array)
+                            elif choice == 6:
+                                print('Возврат...')
+                                flag2 = False
+                            else:
+                                print('Такого выбора нет!')
+                        except ValueError:
+                            print('Введите число!')
+                    else:
+                        print('Массив еще не создан!')
             elif choice == 5:
                 print('До-свидания!')
                 flag = False
@@ -91,8 +116,6 @@ def main():
                 print('Введите предложенное число!')
         except ValueError:
             print('Введено не число!')
-
-# main()
 
 
 def replace_square(array):
@@ -106,7 +129,7 @@ def replace_square(array):
     for line in range(height_array):
         for index in range(len(array[line])):
             array_with_square[line][index] = array[line][index] ** 2
-    print_array(array_with_square)
+    return array_with_square
 
 
 def summ_of_elements(array):
@@ -137,7 +160,7 @@ def elements_below_diagonal(array):
         for index in range(width_array):
             if line > index and array[line][index] < 0:
                 count += 1
-    print(count)
+    return count
 
 
 def msx_sum_column(array):
@@ -176,5 +199,6 @@ def delete_column_with_max(array):
 
     for line in range(height_array):
         array[line] = array[line][0:index_max] + array[line][index_max + 1:]
-
     return max_val, array
+
+main()
