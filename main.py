@@ -77,7 +77,8 @@ def main():
                 else:
                     print('Вы еще не создали массив!')
             elif choice == 4:
-                ...
+                print('На выбор есть следующие функции:'
+                      '1. Изменить все элементы массива на их квадраты')
             elif choice == 5:
                 print('До-свидания!')
                 flag = False
@@ -87,3 +88,19 @@ def main():
             print('Введено не число!')
 
 main()
+
+
+def replace_square(array):
+    """Функция к заданию 2: элементы квадраты"""
+
+    array_with_square = []
+    height_array = len(array)
+    width_array = len(array[0])
+    for line in range(height_array):
+        array_with_square.append([number for number in range(width_array)])
+    for line in range(height_array):
+        for index in range(len(array[line])):
+            array_with_square[line][index] = array[line][index] ** 2
+    print_array(array_with_square)
+
+
