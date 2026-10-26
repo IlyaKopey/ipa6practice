@@ -1,0 +1,89 @@
+"""Практическая работа 4 - ветки в Git и массивы"""
+
+from random import randint
+
+
+def print_array(array):
+    """Функция по показу массива"""
+
+    array_height = len(array)
+    for line in range(array_height):
+        print(array[line])
+
+def create_array(user_height, user_width, choice):
+    """Функуия создания массива по данным пользователя"""
+
+
+    if choice == 1:
+        array = []
+        for line in range(user_height):
+            array.append([number for number in range(user_width)])
+            for index in range(user_width):
+                array[line][index] = int(input(f'Введите число {line + 1} строки,'
+                                              f' {index + 1} столбца: '))
+        return array
+    elif choice == 2:
+        array = []
+        for line in range(user_height):
+            array.append([number for number in range(user_width)])
+            for index in range(user_width):
+                array[line][index] = randint(1,50)
+        return array
+    elif choice == 3:
+        print('Возвращение...')
+    else:
+        print('Такого варианта нет!')
+
+
+def main():
+    """Основная функция программы"""
+
+    print('Добро пожаловать в программу по массивам!')
+    print('На выбор есть следующие пункты: ')
+    print('1. Ввод размера массива')
+    print('2. Создание массива')
+    print('3. Просмотр созданного массива')
+    print('4. Выполнение функций')
+    print('5. Выход')
+    flag = True
+    user_width = 0
+    user_height = 0
+    array = []
+    while flag:
+        try:
+            choice = int(input('Выберите нужный вариант (от 1 до 5): '))
+            if choice == 1:
+                user_width = int(input('Введите ширину массива: '))
+                user_height = int(input('Введите высоту массива: '))
+                print('Размеры сохранены!')
+            elif choice == 2:
+                if user_width == user_height == 0:
+                    print('Вы еще не ввели размеры массива!')
+                else:
+                    try:
+                        print('Как вы хотите создать массив?')
+                        print('1. Вручную')
+                        print('2. Автоматически')
+                        print('3. Назад')
+                        second_choice = int(input('Выберите число от 1 до 3: '))
+                        array = create_array(user_height, user_width, second_choice)
+                        print('Массив создан!')
+                    except ValueError:
+                        print('Введите число!')
+            elif choice == 3:
+                if len(array) > 0:
+                    print('Ваш массив: ')
+                    print_array(array)
+                else:
+                    print('Вы еще не создали массив!')
+            elif choice == 4:
+                ...
+            elif choice == 5:
+                print('До-свидания!')
+                flag = False
+            else:
+                print('Введите предложенное число!')
+        except ValueError:
+            print('Введено не число!')
+
+main()
