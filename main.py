@@ -87,7 +87,7 @@ def main():
         except ValueError:
             print('Введено не число!')
 
-main()
+# main()
 
 
 def replace_square(array):
@@ -104,3 +104,18 @@ def replace_square(array):
     print_array(array_with_square)
 
 
+def summ_of_elements(array):
+    """Функция к заданию 6: сумма строк и столбцов"""
+
+    height_array = len(array)
+    width_array = len(array[0])
+    column = []
+    for line in range(height_array):
+        print(f'Сумма элемнтов {line + 1} строки: {sum(array[line])}')
+    for index in range(width_array):
+        column.append([])
+    for line in range(height_array):
+        for index in range(width_array):
+            column[index].append(array[line][index])
+    for index in range(len(column)):
+        print(f'Сумма {index + 1} столбца: {sum(column[index])}')
