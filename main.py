@@ -139,14 +139,19 @@ def elements_below_diagonal(array):
     print(count)
 
 
-def sum_of_even_elements(array):
+def msx_sum_column(array):
     """Функция по подсчете суммы четных элементов"""
 
+    height_array = len(array)
+    width_array = len(array[0])
     column = []
     for index in range(width_array):
         column.append([])
     for line in range(height_array):
         for index in range(width_array):
             column[index].append(array[line][index])
-    for index in range(len(column)):
-        print(f'Сумма {index + 1} столбца: {sum(column[index])}')
+    maximum = 0
+    for summ in column:
+        if sum(summ) > maximum:
+            maximum = sum(summ)
+    return maximum
