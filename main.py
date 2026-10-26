@@ -128,6 +128,7 @@ def summ_of_elements(array):
 def elements_below_diagonal(array):
     """Функция по подсчету отрицательных
     элементов ниже главное диагонали"""
+
     height_array = len(array)
     width_array = len(array[0])
     count = 0
@@ -136,3 +137,21 @@ def elements_below_diagonal(array):
             if line > index and array[line][index] < 0:
                 count += 1
     print(count)
+
+
+def msx_sum_column(array):
+    """Функция по подсчете суммы четных элементов"""
+
+    height_array = len(array)
+    width_array = len(array[0])
+    column = []
+    for index in range(width_array):
+        column.append([])
+    for line in range(height_array):
+        for index in range(width_array):
+            column[index].append(array[line][index])
+    maximum = 0
+    for summ in column:
+        if sum(summ) > maximum:
+            maximum = sum(summ)
+    return maximum
