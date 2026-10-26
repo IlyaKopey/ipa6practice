@@ -155,3 +155,24 @@ def msx_sum_column(array):
         if sum(summ) > maximum:
             maximum = sum(summ)
     return maximum
+
+
+def delete_column_with_max(array):
+    """Функция удаления столбца с максимальной
+    суммой"""
+
+    height_array = len(array)
+    width_array = len(array[0])
+    column = []
+    for index in range(width_array):
+        column.append([])
+    for line in range(height_array):
+        for index in range(width_array):
+            column[index].append(array[line][index])
+    list_of_sum = []
+    for index, summ in enumerate(column):
+        list_of_sum.append([sum(summ),index])
+    max_sum, index_max = max(list_of_sum)
+    for line in range(height_array):
+            array[line] = array[line][0:index_max] + array[line][index_max + 1:]
+    return (max_sum, array)
