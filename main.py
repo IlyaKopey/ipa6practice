@@ -27,7 +27,7 @@ def create_array(user_height, user_width, choice):
         for line in range(user_height):
             array.append([number for number in range(user_width)])
             for index in range(user_width):
-                array[line][index] = randint(1,50)
+                array[line][index] = randint(1,100)
         return array
     elif choice == 3:
         print('Возвращение...')
@@ -78,18 +78,18 @@ def main():
                     print('Вы еще не создали массив!')
             elif choice == 4:
                 if len(array) > 0:
-                    flag = True
-                    while flag:
-                    print('На выбор есть следующие функции:')
-                    print('1. Изменить все элементы массива на их квадраты')
-                    print('2. Посчитать сумму каждой строки и столбца')
-                    print('3. Посчитать кол-во отрицательных элементов'
-                          'ниже главной диагонали')
-                    print('4. Подсчет максимальной суммы столбца')
-                    print('5. Удаление столбца с максимальной элементом')
-                    try:
-
-                            choice = int(input('Введите число от 1 до 5:'))
+                    flag2 = True
+                    while flag2:
+                        print('На выбор есть следующие функции:')
+                        print('1. Изменить все элементы массива на их квадраты')
+                        print('2. Посчитать сумму каждой строки и столбца')
+                        print('3. Посчитать кол-во отрицательных элементов'
+                              ' ниже главной диагонали')
+                        print('4. Подсчет максимальной суммы столбца')
+                        print('5. Удаление столбца с максимальным элементом')
+                        print('6. Возврат в меню')
+                        try:
+                            choice = int(input('Введите число от 1 до 6: '))
                             if choice == 1:
                                 print_array(replace_square(array))
                             elif choice == 2:
@@ -100,6 +100,8 @@ def main():
                                 print(msx_sum_column(array))
                             elif choice == 5:
                                 delete_column_with_max(array)
+                                print('Ваш массив после удаления: ')
+                                print_array(array)
                             elif choice == 6:
                                 print('Возврат...')
                                 flag2 = False
@@ -107,10 +109,10 @@ def main():
                                 print('Такого выбора нет!')
                         except ValueError:
                             print('Введите число!')
-                    else:
-                        print('Массив еще не создан!')
+                else:
+                    print('Массив еще не создан!')
             elif choice == 5:
-                print('До-свидания!')
+                print('До свидания!')
                 flag = False
             else:
                 print('Введите предложенное число!')
@@ -124,8 +126,10 @@ def replace_square(array):
     array_with_square = []
     height_array = len(array)
     width_array = len(array[0])
+
     for line in range(height_array):
         array_with_square.append([number for number in range(width_array)])
+
     for line in range(height_array):
         for index in range(len(array[line])):
             array_with_square[line][index] = array[line][index] ** 2
@@ -140,11 +144,14 @@ def summ_of_elements(array):
     column = []
     for line in range(height_array):
         print(f'Сумма элемнтов {line + 1} строки: {sum(array[line])}')
+
     for index in range(width_array):
         column.append([])
+
     for line in range(height_array):
         for index in range(width_array):
             column[index].append(array[line][index])
+
     for index in range(len(column)):
         print(f'Сумма {index + 1} столбца: {sum(column[index])}')
 
@@ -156,6 +163,7 @@ def elements_below_diagonal(array):
     height_array = len(array)
     width_array = len(array[0])
     count = 0
+
     for line in range(height_array):
         for index in range(width_array):
             if line > index and array[line][index] < 0:
@@ -164,17 +172,21 @@ def elements_below_diagonal(array):
 
 
 def msx_sum_column(array):
-    """Максимальной суммы столбца"""
+    """Функция по подсчету м
+    аксимальной суммы столбца"""
 
     height_array = len(array)
     width_array = len(array[0])
     column = []
     for index in range(width_array):
         column.append([])
+
     for line in range(height_array):
         for index in range(width_array):
             column[index].append(array[line][index])
+
     maximum = 0
+
     for summ in column:
         if sum(summ) > maximum:
             maximum = sum(summ)
